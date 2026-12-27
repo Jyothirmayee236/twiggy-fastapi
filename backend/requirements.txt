@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-dotenv
+bcrypt
+pydantic
+mcp
+openai-agents
+openai
+httpx
+pytest
+python-multipart
