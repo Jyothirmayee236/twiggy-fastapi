@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from fastapi import APIRouter, Request, Response
 from fastapi.responses import JSONResponse
 
@@ -15,6 +17,7 @@ def _set_cookie(response: Response, session_id: str) -> None:
         session_id,
         httponly=True,
         samesite="lax",
+        secure=bool(os.getenv("RENDER") or os.getenv("COOKIE_SECURE")),
         path="/",
         max_age=SESSION_DAYS * 24 * 60 * 60,
     )
